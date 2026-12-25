@@ -1,12 +1,9 @@
 @props(['item'])
-<div class="bg-white rounded-lg shadow overflow-hidden">
+<div class="card media">
     @if ($item->type === 'photo')
-        <img src="{{ asset('storage/' . $item->source) }}" alt="{{ $item->title }}" loading="lazy" class="w-full h-56 object-cover">
+        <img src="{{ asset('storage/' . $item->source) }}" alt="{{ $item->title }}" loading="lazy">
     @else
-        <iframe class="w-full h-56" src="{{ $item->youtubeEmbedUrl() }}" allowfullscreen loading="lazy"></iframe>
+        <iframe src="{{ $item->youtubeEmbedUrl() }}" title="{{ $item->title }}" allowfullscreen loading="lazy"></iframe>
     @endif
-    <div class="p-4">
-        <h2 class="font-bold">{{ $item->title }}</h2>
-        <p class="text-sm text-gray-600">{{ $item->caption }}</p>
-    </div>
+    <div><h3>{{ $item->title }}</h3><p class="muted">{{ $item->caption }}</p></div>
 </div>

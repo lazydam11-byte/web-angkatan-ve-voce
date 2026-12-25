@@ -1,0 +1,11 @@
+document.querySelector('.burger')?.addEventListener('click', () => document.querySelector('.links').classList.toggle('open'));
+
+const all = document.getElementById('check-all');
+const boxes = [...document.querySelectorAll('input[name="kategori[]"]')];
+all?.addEventListener('change', () => boxes.forEach(box => box.checked = all.checked));
+boxes.forEach(box => box.addEventListener('change', () => all.checked = boxes.every(b => b.checked)));
+
+document.querySelectorAll('textarea').forEach(area => area.addEventListener('input', () => {
+    area.style.height = 'auto';
+    area.style.height = area.scrollHeight + 2 + 'px';
+}));

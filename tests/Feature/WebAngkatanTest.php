@@ -41,16 +41,25 @@ class WebAngkatanTest extends TestCase
         $this->post("/menfess/{$msg->id}/like")->assertRedirect('/login');
     }
 
-    public function test_about_and_gallery_filtering(): void
+    public function test_gallery_filtering(): void
     {
-        $category = Category::create(['name' => 'MIPA 1', 'slug' => 'mipa-1']);
+        $one = Category::create(['name' => 'MIPA 1', 'slug' => 'mipa-1']);
+        $two = Category::create(['name' => 'GURU', 'slug' => 'guru']);
         $base = ['type' => 'photo', 'source' => 'photos/a.jpg', 'uploaded_by' => $this->admin()->id];
-        Media::create($base + ['title' => 'foto-pilihan', 'is_featured' => true]);
-        Media::create($base + ['title' => 'foto-kelas', 'category_id' => $category->id]);
+        Media::create($base + ['title' => 'foto-kelas', 'category_id' => $one->id]);
+        Media::create($base + ['title' => 'foto-guru', 'category_id' => $two->id]);
 
-        $this->get('/')->assertSee('foto-pilihan')->assertDontSee('foto-kelas');
-        $this->get('/gallery')->assertDontSee('foto-kelas');
-        $this->get('/gallery?kategori=mipa-1')->assertSee('foto-kelas')->assertDontSee('foto-pilihan');
+        $this->get('/gallery')->assertSee('foto-kelas')->assertSee('foto-guru');
+        $this->get('/gallery?filter=1&kategori[]=guru')->assertSee('foto-guru')->assertDontSee('foto-kelas');
+        $this->get('/gallery?filter=1')->assertDontSee('foto-guru');
+    }
+
+    public function test_admin_can_edit_about_us(): void
+    {
+        $this->actingAs($this->admin())->get('/admin/about')->assertOk();
+        $this->put('/admin/about', ['description' => 'cerita-kami', 'achievements' => '2026 - juara-satu'])
+            ->assertSessionHasNoErrors();
+        $this->get('/')->assertSee('cerita-kami')->assertSee('juara-satu');
     }
 
     public function test_like_toggles(): void

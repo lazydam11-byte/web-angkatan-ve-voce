@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\AboutController;
 use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\ModerationController;
 use App\Http\Controllers\FeedbackController;
@@ -61,6 +62,9 @@ Route::middleware('auth')->group(function () {
 */
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', fn() => redirect()->route('admin.media.index'))->name('dashboard');
+
+    Route::get('/about', [AboutController::class, 'edit'])->name('about.edit');
+    Route::put('/about', [AboutController::class, 'update'])->name('about.update');
 
     // Kelola Media (Foto & Video)
     Route::resource('media', MediaController::class)->except(['show']);

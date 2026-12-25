@@ -1,27 +1,30 @@
-@props(['title' => 'Angkatan 42'])
+@props(['title' => 'Angkatan 41'])
 <!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ $title }}</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,500&family=Lato:wght@400;700&display=swap">
+    <link rel="stylesheet" href="{{ asset('css/site.css') }}">
+    <script src="{{ asset('js/site.js') }}" defer></script>
 </head>
-<body class="bg-gray-50 text-gray-800">
-    <nav class="bg-white shadow-sm sticky top-0 z-10">
-        <div class="max-w-6xl mx-auto px-4 py-3 flex flex-wrap gap-4 items-center text-sm font-medium">
-            <a href="{{ route('home') }}" class="font-bold text-lg text-indigo-600 mr-auto">Angkatan 42</a>
+<body>
+    <nav class="nav">
+        <a href="{{ route('home') }}" class="brand">vê você<small>Angkatan 41</small></a>
+        <button class="burger" type="button" aria-label="Menu">☰</button>
+        <div class="links">
             <a href="{{ route('home') }}">About Us</a>
             <a href="{{ route('gallery.index') }}">Gallery</a>
             <a href="{{ route('menfess.index') }}">Menfess</a>
             <a href="{{ route('feedback.create') }}">Kotak Saran</a>
             @auth
                 @if (Auth::user()->isAdmin())
-                    <a href="{{ route('admin.media.index') }}" class="text-indigo-600">Panel Admin</a>
+                    <a href="{{ route('admin.media.index') }}">Panel Admin</a>
                 @endif
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
-                    <button class="text-red-600">Logout</button>
+                    <button>Logout</button>
                 </form>
             @else
                 <a href="{{ route('login') }}">Login</a>
@@ -29,13 +32,14 @@
             @endauth
         </div>
     </nav>
-    <main class="max-w-6xl mx-auto px-4 py-8">
-        @foreach (['success' => 'bg-green-100 text-green-800', 'error' => 'bg-red-100 text-red-800'] as $key => $style)
+    <main>
+        @foreach (['success', 'error'] as $key)
             @if (session($key))
-                <div class="mb-4 p-3 rounded text-sm {{ $style }}">{{ session($key) }}</div>
+                <div class="alert">{{ session($key) }}</div>
             @endif
         @endforeach
         {{ $slot }}
     </main>
+    <footer>SMA Negeri 1 Puruk Cahu · Angkatan 41 · <em>vê você</em></footer>
 </body>
 </html>

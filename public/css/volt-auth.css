@@ -733,3 +733,6 @@ body {
     top: 0;
     left: 0;
 }
+/* Tema vê você */
+:root{--paper:#2a0710;--shell:#fbf3e6;--field:#f4e8d4;--ink:#3a0a17;--accent:#7a1128;--accent-deep:#560a1b;--teal:#c9a961;--yellow:#dcc284;--screen:#2a0710;--muted:#8d6f6c}
+body,.scene{background:radial-gradient(circle at top,#5a0f24,#22050d 70%)}

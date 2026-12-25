@@ -1,21 +1,22 @@
-<x-public-layout title="Gallery — Angkatan 42">
-    <h1 class="text-2xl font-bold text-center mb-4">Gallery</h1>
-    <div class="flex flex-wrap justify-center gap-2 mb-8">
-        @foreach ($categories as $category)
-            <a href="{{ route('gallery.index', ['kategori' => $category->slug]) }}"
-                class="px-3 py-1.5 rounded-full text-sm border {{ $activeCategory === $category->slug ? 'bg-indigo-600 text-white' : 'bg-white' }}">{{ $category->name }}</a>
-        @endforeach
-    </div>
-    @if (! $activeCategory)
-        <p class="text-center text-gray-500">Pilih kelas atau kategori dulu.</p>
-    @else
-        <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
-            @forelse ($mediaItems as $item)
-                <x-media-card :item="$item" />
-            @empty
-                <p class="text-gray-500">Belum ada media di kategori ini.</p>
-            @endforelse
+<x-public-layout title="Gallery — vê você">
+    <h1>Gallery</h1>
+    <form action="{{ route('gallery.index') }}" class="center">
+        <input type="hidden" name="filter" value="1">
+        <div class="chips">
+            <label><input type="checkbox" id="check-all" @checked(count($selected) === $categories->count())>Semua</label>
+            @foreach ($categories as $category)
+                <label><input type="checkbox" name="kategori[]" value="{{ $category->slug }}" @checked(in_array($category->slug, $selected))>{{ $category->name }}</label>
+            @endforeach
         </div>
-        <div class="mt-8">{{ $mediaItems->links() }}</div>
-    @endif
+        <button class="btn">Tampilkan</button>
+    </form>
+    <br>
+    <div class="grid">
+        @forelse ($mediaItems as $item)
+            <x-media-card :item="$item" />
+        @empty
+            <p class="muted">Tidak ada media untuk pilihan ini.</p>
+        @endforelse
+    </div>
+    <div class="pager">{{ $mediaItems->links('pager') }}</div>
 </x-public-layout>

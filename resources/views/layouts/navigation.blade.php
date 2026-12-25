@@ -17,6 +17,7 @@
                     </x-nav-link>
 
                     @if (Auth::user()->isAdmin())
+                    <x-nav-link :href="route('admin.about.edit')">About Us</x-nav-link>
                     <x-nav-link :href="route('admin.media.index')" :active="request()->routeIs('admin.media.*')">
                         Kelola Media
                     </x-nav-link>
@@ -83,7 +84,8 @@
                 Lihat Website
             </x-responsive-nav-link>
             @if (Auth::user()->isAdmin())
-            <x-responsive-nav-link :href="route('admin.media.index')">Kelola Media</x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('admin.about.edit')">About Us</x-responsive-nav-link>
+                    <x-responsive-nav-link :href="route('admin.media.index')">Kelola Media</x-responsive-nav-link>
             <x-responsive-nav-link :href="route('admin.feedback.index')">Kotak Saran</x-responsive-nav-link>
             <x-responsive-nav-link :href="route('admin.moderation.index')">Moderasi</x-responsive-nav-link>
             @endif

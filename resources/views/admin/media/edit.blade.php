@@ -46,11 +46,6 @@
             </div>
             @endif
 
-            <label class="flex items-center gap-2 text-sm">
-                <input type="checkbox" name="is_featured" value="1" @checked(old('is_featured', $media->is_featured))>
-                Tampilkan di About Us
-            </label>
-
             <div class="flex gap-3 pt-2">
                 <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded">Simpan Perubahan</button>
                 <a href="{{ route('admin.media.index') }}" class="px-4 py-2 bg-gray-200 rounded">Batal</a>

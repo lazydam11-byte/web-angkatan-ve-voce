@@ -31,7 +31,7 @@ class MenfessController extends Controller
     {
         $validated = $request->validate([
             'sender_alias' => 'nullable|string|max:50',
-            'recipient'    => 'nullable|string|max:50',
+            'recipient'    => 'required|string|max:50',
             'content'      => 'required|string|max:500',
         ]);
 

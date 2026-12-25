@@ -18,13 +18,13 @@ class CategorySeeder extends Seeder
             'IPS 1',
             'IPS 2',
             'IPS 3',
+            'BAHASA',
             'GURU',
             'EKSKUL',
         ];
 
         $slugs = array_map(fn($name) => Str::slug($name), $categories);
 
-        // Hapus kategori lama yang tidak ada di daftar baru (media terkait otomatis jadi null)
         Category::whereNotIn('slug', $slugs)->delete();
 
         foreach ($categories as $name) {

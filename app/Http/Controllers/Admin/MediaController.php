@@ -52,7 +52,11 @@ class MediaController extends Controller
     public function edit(Media $medium)
     {
         $categories = Category::orderBy('name')->get();
-        return view('admin.media.edit', compact('medium', 'categories'));
+
+        return view('admin.media.edit', [
+            'media' => $medium,
+            'categories' => $categories,
+        ]);
     }
 
     public function update(Request $request, Media $medium)

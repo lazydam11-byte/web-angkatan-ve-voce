@@ -24,6 +24,10 @@
         <div class="mb-4 p-3 bg-green-100 text-green-800 rounded text-sm">{{ session('success') }}</div>
         @endif
 
+        @if (session('error'))
+        <div class="mb-4 p-3 bg-red-100 text-red-800 rounded text-sm">{{ session('error') }}</div>
+        @endif
+
         @auth
         <form action="{{ route('menfess.store') }}" method="POST" class="bg-white p-5 rounded-lg shadow mb-8 space-y-4">
             @csrf
@@ -66,15 +70,28 @@
                 </div>
                 <p class="mt-3 text-gray-800 whitespace-pre-line">{{ $msg->content }}</p>
 
-                @auth
-                @if (Auth::user()->isAdmin())
-                <form action="{{ route('menfess.destroy', $msg) }}" method="POST" class="mt-3" onsubmit="return confirm('Hapus menfess ini?')">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="text-xs text-red-600 hover:underline">Hapus (Admin)</button>
-                </form>
-                @endif
-                @endauth
+                <div class="mt-3 flex items-center gap-4 text-xs">
+                    @auth
+                    @if ($msg->user_id !== Auth::id())
+                    @if (in_array($msg->id, $reportedIds))
+                    <span class="text-gray-400">Sudah kamu laporkan</span>
+                    @else
+                    <form action="{{ route('menfess.report', $msg) }}" method="POST" onsubmit="return confirm('Laporkan pesan ini karena melanggar aturan?')">
+                        @csrf
+                        <button type="submit" class="text-amber-600 hover:underline">Laporkan</button>
+                    </form>
+                    @endif
+                    @endif
+
+                    @if (Auth::user()->isAdmin())
+                    <form action="{{ route('menfess.destroy', $msg) }}" method="POST" onsubmit="return confirm('Hapus menfess ini?')">
+                        @csrf
+                        @method('DELETE')
+                        <button type="submit" class="text-red-600 hover:underline">Hapus (Admin)</button>
+                    </form>
+                    @endif
+                    @endauth
+                </div>
             </div>
             @empty
             <p class="text-gray-500 text-sm">Belum ada menfess. Jadilah yang pertama mengirim!</p>

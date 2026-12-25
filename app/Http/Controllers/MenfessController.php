@@ -10,10 +10,16 @@ class MenfessController extends Controller
     public function index()
     {
         $menfessList = Message::where('type', 'menfess')
+            ->whereNull('hidden_at')
             ->latest()
             ->paginate(12);
 
-        return view('menfess.index', compact('menfessList'));
+        // Ambil daftar ID pesan yang sudah pernah dilaporkan user login (biar tombolnya bisa berubah status)
+        $reportedIds = auth()->check()
+            ? auth()->user()->reports()->pluck('message_id')->all()
+            : [];
+
+        return view('menfess.index', compact('menfessList', 'reportedIds'));
     }
 
     public function store(Request $request)

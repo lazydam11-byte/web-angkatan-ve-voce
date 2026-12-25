@@ -25,6 +25,9 @@
                     <x-nav-link :href="route('admin.feedback.index')" :active="request()->routeIs('admin.feedback.*')">
                         Kotak Saran
                     </x-nav-link>
+                    <x-nav-link :href="route('admin.moderation.index')" :active="request()->routeIs('admin.moderation.*')">
+                        Moderasi
+                    </x-nav-link>
                 </div>
             </div>
 

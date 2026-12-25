@@ -11,6 +11,7 @@ class MenfessController extends Controller
     {
         $menfessList = Message::where('type', 'menfess')
             ->whereNull('hidden_at')
+            ->withCount('likes')
             ->latest()
             ->paginate(12);
 
@@ -19,7 +20,11 @@ class MenfessController extends Controller
             ? auth()->user()->reports()->pluck('message_id')->all()
             : [];
 
-        return view('menfess.index', compact('menfessList', 'reportedIds'));
+        $likedIds = auth()->check()
+            ? auth()->user()->likedMessages()->pluck('messages.id')->all()
+            : [];
+
+        return view('menfess.index', compact('menfessList', 'reportedIds', 'likedIds'));
     }
 
     public function store(Request $request)
@@ -33,7 +38,7 @@ class MenfessController extends Controller
         Message::create([
             'user_id'      => $request->user()->id,
             'type'         => 'menfess',
-            'sender_alias' => $validated['sender_alias'] ?: 'Anonim',
+            'sender_alias' => ($validated['sender_alias'] ?? null) ?: 'Anonim',
             'recipient'    => $validated['recipient'] ?? null,
             'content'      => $validated['content'],
         ]);

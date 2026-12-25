@@ -1,33 +1,6 @@
-<!DOCTYPE html>
-<html lang="id">
-
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menfess Angkatan</title>
-    @vite(['resources/css/app.css', 'resources/js/app.js'])
-</head>
-
-<body class="bg-gray-50 text-gray-800">
-    <nav class="bg-white shadow-sm sticky top-0 z-10">
-        <div class="max-w-4xl mx-auto px-4 py-3 flex justify-between items-center">
-            <a href="{{ route('home') }}" class="font-bold text-lg text-indigo-600">← Kembali ke Galeri</a>
-            <a href="{{ route('feedback.create') }}" class="text-sm font-medium hover:text-indigo-600">Kotak Saran</a>
-        </div>
-    </nav>
-
-    <main class="max-w-4xl mx-auto px-4 py-8">
-        <h1 class="text-2xl font-bold mb-2">Menfess Angkatan</h1>
-        <p class="text-gray-600 text-sm mb-6">Kirim pesan untuk teman angkatan (bisa anonim). Pesan tampil untuk publik.</p>
-
-        @if (session('success'))
-        <div class="mb-4 p-3 bg-green-100 text-green-800 rounded text-sm">{{ session('success') }}</div>
-        @endif
-
-        @if (session('error'))
-        <div class="mb-4 p-3 bg-red-100 text-red-800 rounded text-sm">{{ session('error') }}</div>
-        @endif
-
+<x-public-layout title="Menfess — Angkatan 42">
+    <div class="max-w-3xl mx-auto">
+        <h1 class="text-2xl font-bold mb-4">Menfess Angkatan</h1>
         @auth
         <form action="{{ route('menfess.store') }}" method="POST" class="bg-white p-5 rounded-lg shadow mb-8 space-y-4">
             @csrf
@@ -48,6 +21,7 @@
                 <textarea name="content" rows="3" required maxlength="500" class="mt-1 w-full border-gray-300 rounded">{{ old('content') }}</textarea>
                 @error('content') <p class="text-red-600 text-xs mt-1">{{ $message }}</p> @enderror
             </div>
+            <p class="text-xs text-gray-500">Nama bisa disamarkan di publik, tapi admin tetap bisa melihat akun pengirim.</p>
             <button type="submit" class="px-4 py-2 bg-indigo-600 text-white rounded text-sm hover:bg-indigo-700">Kirim Menfess</button>
         </form>
         @else
@@ -71,6 +45,14 @@
                 <p class="mt-3 text-gray-800 whitespace-pre-line">{{ $msg->content }}</p>
 
                 <div class="mt-3 flex items-center gap-4 text-xs">
+                    @auth
+                    <form action="{{ route('menfess.like', $msg) }}" method="POST">
+                        @csrf
+                        <button class="{{ in_array($msg->id, $likedIds) ? 'text-pink-600 font-bold' : 'text-gray-500' }}">♥ {{ $msg->likes_count }}</button>
+                    </form>
+                    @else
+                    <a href="{{ route('login') }}" class="text-gray-500">♥ {{ $msg->likes_count }}</a>
+                    @endauth
                     @auth
                     @if ($msg->user_id !== Auth::id())
                     @if (in_array($msg->id, $reportedIds))
@@ -98,7 +80,5 @@
         </div>
 
         <div class="mt-6">{{ $menfessList->links() }}</div>
-    </main>
-</body>
-
-</html>
+    </div>
+</x-public-layout>

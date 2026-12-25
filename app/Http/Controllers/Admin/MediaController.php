@@ -30,7 +30,7 @@ class MediaController extends Controller
             'caption'     => 'nullable|string|max:1000',
             'type'        => 'required|in:photo,video',
             'photo'       => 'required_if:type,photo|nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
-            'video_url'   => 'required_if:type,video|nullable|url',
+            'video_url'   => ['required_if:type,video', 'nullable', 'regex:'.Media::YOUTUBE_REGEX],
         ]);
 
         $source = $validated['type'] === 'photo'
@@ -44,6 +44,7 @@ class MediaController extends Controller
             'type'        => $validated['type'],
             'source'      => $source,
             'uploaded_by' => $request->user()->id,
+            'is_featured' => $request->boolean('is_featured'),
         ]);
 
         return redirect()->route('admin.media.index')->with('success', 'Media berhasil ditambahkan.');
@@ -66,24 +67,31 @@ class MediaController extends Controller
             'title'       => 'required|string|max:150',
             'caption'     => 'nullable|string|max:1000',
             'photo'       => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
-            'video_url'   => $medium->type === 'video' ? 'required|url' : 'nullable',
+            'video_url'   => $medium->type === 'video' ? ['required', 'regex:'.Media::YOUTUBE_REGEX] : ['nullable'],
         ]);
 
         $source = $medium->source;
 
         if ($medium->type === 'photo' && $request->hasFile('photo')) {
-            Storage::disk('public')->delete($medium->source);
             $source = $request->file('photo')->store('photos', 'public');
+            abort_if($source === false, 500, 'Gagal menyimpan foto.');
         } elseif ($medium->type === 'video') {
             $source = $validated['video_url'];
         }
+
+        $oldSource = $medium->source;
 
         $medium->update([
             'category_id' => $validated['category_id'] ?? null,
             'title'       => $validated['title'],
             'caption'     => $validated['caption'] ?? null,
             'source'      => $source,
+            'is_featured' => $request->boolean('is_featured'),
         ]);
+
+        if ($medium->type === 'photo' && $oldSource !== $source) {
+            Storage::disk('public')->delete($oldSource);
+        }
 
         return redirect()->route('admin.media.index')->with('success', 'Media berhasil diperbarui.');
     }

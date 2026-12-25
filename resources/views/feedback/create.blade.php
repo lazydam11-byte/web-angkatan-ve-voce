@@ -1,13 +1,6 @@
-<x-app-layout>
-    <x-slot name="header">
-        <h2 class="font-semibold text-xl text-gray-800">Kotak Masukan & Saran</h2>
-    </x-slot>
-
-    <div class="py-8 max-w-2xl mx-auto px-4">
-        @if (session('success'))
-        <div class="mb-4 p-3 bg-green-100 text-green-800 rounded text-sm">{{ session('success') }}</div>
-        @endif
-
+<x-public-layout title="Kotak Saran — Angkatan 42">
+    <div class="max-w-2xl mx-auto">
+        <h1 class="text-2xl font-bold mb-4">Kotak Masukan & Saran</h1>
         <div class="bg-white p-6 rounded shadow">
             <p class="text-sm text-gray-600 mb-4">
                 Pesan di halaman ini bersifat <strong>privat</strong> dan hanya bisa dibaca oleh Admin.
@@ -23,4 +16,4 @@
             </form>
         </div>
     </div>
-</x-app-layout>
+</x-public-layout>

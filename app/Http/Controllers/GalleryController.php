@@ -8,6 +8,11 @@ use Illuminate\Http\Request;
 
 class GalleryController extends Controller
 {
+    public function about()
+    {
+        return view('about', ['mediaItems' => Media::where('is_featured', true)->latest()->get()]);
+    }
+
     public function index(Request $request)
     {
         $categories = Category::orderBy('name')->get();

@@ -35,6 +35,11 @@ class User extends Authenticatable
         return $this->role === 'admin';
     }
 
+    public function likedMessages(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(Message::class, 'message_likes')->withTimestamps();
+    }
+
     public function reports(): \Illuminate\Database\Eloquent\Relations\HasMany
     {
         return $this->hasMany(Report::class);

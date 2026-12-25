@@ -32,6 +32,11 @@ class Message extends Model
         return $this->hasMany(Report::class);
     }
 
+    public function likes(): \Illuminate\Database\Eloquent\Relations\BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'message_likes')->withTimestamps();
+    }
+
     public function isHidden(): bool
     {
         return ! is_null($this->hidden_at);

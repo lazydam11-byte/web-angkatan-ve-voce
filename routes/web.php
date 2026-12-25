@@ -4,6 +4,7 @@ use App\Http\Controllers\Admin\MediaController;
 use App\Http\Controllers\Admin\ModerationController;
 use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\LikeController;
 use App\Http\Controllers\MenfessController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\ReportController;
@@ -15,7 +16,8 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/', [GalleryController::class, 'index'])->name('home');
+Route::get('/', [GalleryController::class, 'about'])->name('home');
+Route::get('/gallery', [GalleryController::class, 'index'])->name('gallery.index');
 Route::get('/menfess', [MenfessController::class, 'index'])->name('menfess.index');
 
 /*
@@ -26,8 +28,8 @@ Route::get('/menfess', [MenfessController::class, 'index'])->name('menfess.index
 Route::middleware('auth')->group(function () {
     // Dashboard & Profil (bawaan Breeze)
     Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->middleware('verified')->name('dashboard');
+        return redirect()->route(auth()->user()->isAdmin() ? 'admin.media.index' : 'home');
+    })->name('dashboard');
 
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -40,6 +42,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/menfess/{message}/report', [ReportController::class, 'store'])
         ->middleware('throttle:10,1')
         ->name('menfess.report');
+
+    Route::post('/menfess/{message}/like', [LikeController::class, 'toggle'])
+        ->middleware('throttle:30,1')
+        ->name('menfess.like');
 
     // Kotak Masukan / Saran (Privat)
     Route::get('/saran', [FeedbackController::class, 'create'])->name('feedback.create');

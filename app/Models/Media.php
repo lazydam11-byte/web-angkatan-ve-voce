@@ -14,10 +14,13 @@ class Media extends Model
         'type',
         'source',
         'uploaded_by',
+        'is_featured',
     ];
 
+    public const YOUTUBE_REGEX = '~^https?://(?:www\.|m\.)?(?:youtube\.com/(?:watch\?(?:.*&)?v=|embed/|shorts/)|youtu\.be/)([a-zA-Z0-9_-]{11})(?:[?&#/].*)?$~';
+
     protected $casts = [
-        'event_date' => 'date',
+        'is_featured' => 'boolean',
     ];
 
     public function category(): BelongsTo
@@ -36,11 +39,7 @@ class Media extends Model
             return null;
         }
 
-        preg_match(
-            '/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/',
-            $this->source,
-            $matches
-        );
+        preg_match(self::YOUTUBE_REGEX, $this->source, $matches);
 
         return isset($matches[1]) ? "https://www.youtube.com/embed/{$matches[1]}" : null;
     }

@@ -8,7 +8,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Message extends Model
 {
-    protected $fillable = [
+    protected $fillable = ['photo', 
         'user_id',
         'type',
         'sender_alias',

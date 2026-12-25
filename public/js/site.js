@@ -9,3 +9,15 @@ document.querySelectorAll('textarea').forEach(area => area.addEventListener('inp
     area.style.height = 'auto';
     area.style.height = area.scrollHeight + 2 + 'px';
 }));
+
+const bar = document.querySelector('.filterbar');
+if (bar) {
+    let last = window.scrollY;
+    const setTop = () => document.documentElement.style.setProperty('--nav-h', document.querySelector('.nav').offsetHeight + 'px');
+    setTop();
+    window.addEventListener('resize', setTop);
+    window.addEventListener('scroll', () => {
+        bar.classList.toggle('hide', window.scrollY > last && window.scrollY > 150);
+        last = window.scrollY;
+    }, { passive: true });
+}

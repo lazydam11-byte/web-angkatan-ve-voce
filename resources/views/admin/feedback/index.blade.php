@@ -23,6 +23,9 @@
                     </form>
                 </div>
                 <p class="mt-3 text-gray-800 whitespace-pre-line">{{ $item->content }}</p>
+                @if ($item->photo)
+                    <a href="{{ route('admin.feedback.photo', $item) }}" target="_blank"><img src="{{ route('admin.feedback.photo', $item) }}" alt="Lampiran" class="mt-3 max-h-64 rounded"></a>
+                @endif
             </div>
             @empty
             <p class="text-gray-500 text-sm">Belum ada masukan atau saran masuk.</p>

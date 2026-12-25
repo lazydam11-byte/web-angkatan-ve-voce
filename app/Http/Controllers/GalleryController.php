@@ -11,7 +11,10 @@ class GalleryController extends Controller
 {
     public function about()
     {
-        return view('about', ['about' => About::first()]);
+        return view('about', [
+            'about'  => About::first(),
+            'photos' => Category::whereNotNull('photo')->pluck('photo', 'name'),
+        ]);
     }
 
     public function index(Request $request)

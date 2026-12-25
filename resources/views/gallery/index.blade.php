@@ -1,6 +1,6 @@
 <x-public-layout title="Gallery — vê você">
     <h1>Gallery</h1>
-    <form action="{{ route('gallery.index') }}" class="center">
+    <form action="{{ route('gallery.index') }}" class="filterbar">
         <input type="hidden" name="filter" value="1">
         <div class="chips">
             <label><input type="checkbox" id="check-all" @checked(count($selected) === $categories->count())>Semua</label>
@@ -10,7 +10,6 @@
         </div>
         <button class="btn">Tampilkan</button>
     </form>
-    <br>
     <div class="grid">
         @forelse ($mediaItems as $item)
             <x-media-card :item="$item" />

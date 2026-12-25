@@ -73,6 +73,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/saran', [FeedbackController::class, 'index'])->name('feedback.index');
     Route::delete('/saran/{message}', [FeedbackController::class, 'destroy'])->name('feedback.destroy');
 
+    Route::get('/saran/{message}/foto', [FeedbackController::class, 'photo'])->name('feedback.photo');
+
     // Hapus Menfess (Khusus Admin)
     Route::delete('/menfess/{message}', [MenfessController::class, 'destroy'])->name('menfess.destroy');
 

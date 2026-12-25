@@ -20,15 +20,15 @@
             <a href="{{ route('feedback.create') }}">Kotak Saran</a>
             @auth
                 @if (Auth::user()->isAdmin())
-                    <a href="{{ route('admin.media.index') }}">Panel Admin</a>
+                    <a href="{{ route('admin.media.index') }}" class="nav-btn">Panel Admin</a>
                 @endif
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
                     <button>Logout</button>
                 </form>
             @else
-                <a href="{{ route('login') }}">Login</a>
-                <a href="{{ route('register') }}">Register</a>
+                <a href="{{ route('login') }}" class="nav-btn">Login</a>
+                <a href="{{ route('register') }}" class="nav-btn gold">Register</a>
             @endauth
         </div>
     </nav>

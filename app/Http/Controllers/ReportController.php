@@ -42,11 +42,15 @@ class ReportController extends Controller
                 'reason'     => $validated['reason'] ?? null,
             ]);
 
-            $reportCount = $message->reports()->count();
+            $reportCount = $message->reports()
+                ->when($message->reviewed_at, function ($query, $reviewedAt) {
+                    $query->where('created_at', '>', $reviewedAt);
+                })
+                ->count();
+
             $message->report_count = $reportCount;
 
             $shouldHide = is_null($message->hidden_at)
-                && is_null($message->reviewed_at)
                 && $reportCount >= self::AUTO_HIDE_THRESHOLD;
 
             if ($shouldHide) {

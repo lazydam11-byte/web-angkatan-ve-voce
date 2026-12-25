@@ -4,13 +4,12 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Message;
-use Illuminate\Http\Request;
 
 class ModerationController extends Controller
 {
     public function index()
     {
-        // Ambil menfess yang sedang disembunyikan atau punya laporan
+        // Ambil menfess yang sedang disembunyikan atau punya laporan baru
         $messages = Message::with(['user', 'reports.user'])
             ->where('type', 'menfess')
             ->where(function ($query) {
@@ -30,12 +29,12 @@ class ModerationController extends Controller
             abort(404);
         }
 
-        $message->update([
-            'hidden_at'   => null,
-            'reviewed_at' => now(),
-        ]);
+        $message->hidden_at = null;
+        $message->reviewed_at = now();
+        $message->report_count = 0;
+        $message->save();
 
-        return back()->with('success', 'Menfess berhasil ditampilkan kembali dan ditandai sudah direview.');
+        return back()->with('success', 'Menfess berhasil dipulihkan.');
     }
 
     public function destroy(Message $message)

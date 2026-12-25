@@ -17,15 +17,17 @@
                             @if ($msg->isHidden())
                             <span class="px-2 py-0.5 text-xs font-semibold bg-red-100 text-red-700 rounded">Tersembunyi (Auto-Hide)</span>
                             @elseif ($msg->reviewed_at)
-                            <span class="px-2 py-0.5 text-xs font-semibold bg-green-100 text-green-700 rounded">Sudah Direview</span>
+                            <span class="px-2 py-0.5 text-xs font-semibold bg-amber-100 text-amber-700 rounded">Dilaporkan Ulang</span>
                             @else
                             <span class="px-2 py-0.5 text-xs font-semibold bg-amber-100 text-amber-700 rounded">Dilaporkan</span>
                             @endif
-                            <span class="text-xs text-gray-500">{{ $msg->report_count }} laporan</span>
+                            <span class="text-xs text-gray-500">
+                                {{ $msg->report_count }} {{ $msg->reviewed_at ? 'laporan baru' : 'laporan' }}
+                            </span>
                         </div>
                         <p class="text-xs text-gray-500 mt-1">
                             Pengirim asli: <strong class="text-gray-800">{{ $msg->user->name }}</strong> ({{ $msg->user->email }})
-                            • Alias: <strong>{{ $msg->sender_alias ?: 'Anonim' }}</strong>
+                            - Alias: <strong>{{ $msg->sender_alias ?: 'Anonim' }}</strong>
                             @if ($msg->recipient)
                             → Untuk: <strong>{{ $msg->recipient }}</strong>
                             @endif
@@ -59,12 +61,17 @@
                     <p class="text-xs font-semibold text-gray-600 mb-1">Pelapor:</p>
                     <ul class="text-xs text-gray-500 list-disc list-inside space-y-0.5">
                         @foreach ($msg->reports as $report)
-                        <li>
+                        @php
+                            $isOldReport = $msg->reviewed_at && $report->created_at->lte($msg->reviewed_at);
+                        @endphp
+                        <li class="{{ $isOldReport ? 'text-gray-400' : 'text-gray-600' }}">
                             {{ $report->user->name }}
                             @if ($report->reason)
                             — "{{ $report->reason }}"
                             @endif
-                            <span class="text-gray-400">({{ $report->created_at->diffForHumans() }})</span>
+                            <span class="text-gray-400">
+                                ({{ $report->created_at->diffForHumans() }}{{ $isOldReport ? ' · sebelum review' : '' }})
+                            </span>
                         </li>
                         @endforeach
                     </ul>

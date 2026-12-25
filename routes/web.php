@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -27,6 +28,24 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/', fn() => redirect()->route('admin.media.index'))->name('dashboard');
     Route::resource('media', MediaController::class)->except(['show']);
+});
+
+// Kotak Masukan/Saran (user wajib login untuk mengirim)
+Route::middleware(['auth'])->group(function () {
+    Route::get('/saran', [FeedbackController::class, 'create'])->name('feedback.create');
+    Route::post('/saran', [FeedbackController::class, 'store'])
+        ->middleware('throttle:5,1')
+        ->name('feedback.store');
+});
+
+// Masukkan ke dalam grup route admin yang sudah ada
+Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/', fn() => redirect()->route('admin.media.index'))->name('dashboard');
+    Route::resource('media', MediaController::class)->except(['show']);
+
+    // Inbox Masukan/Saran khusus admin
+    Route::get('/saran', [FeedbackController::class, 'index'])->name('feedback.index');
+    Route::delete('/saran/{message}', [FeedbackController::class, 'destroy'])->name('feedback.destroy');
 });
 
 require __DIR__ . '/auth.php';

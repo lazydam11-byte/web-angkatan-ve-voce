@@ -21,6 +21,10 @@
                         Kelola Media
                     </x-nav-link>
                     @endif
+
+                    <x-nav-link :href="route('admin.feedback.index')" :active="request()->routeIs('admin.feedback.*')">
+                        Kotak Saran
+                    </x-nav-link>
                 </div>
             </div>
 

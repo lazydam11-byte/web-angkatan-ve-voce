@@ -1,6 +1,8 @@
 <?php
 
 use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\MenfessController;
 use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -47,5 +49,20 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::get('/saran', [FeedbackController::class, 'index'])->name('feedback.index');
     Route::delete('/saran/{message}', [FeedbackController::class, 'destroy'])->name('feedback.destroy');
 });
+
+Route::get('/', [GalleryController::class, 'index'])->name('home');
+
+// Halaman Menfess publik (siapa saja bisa lihat)
+Route::get('/menfess', [MenfessController::class, 'index'])->name('menfess.index');
+
+// Kirim Menfess (wajib login, dibatasi throttle 5 pesan/menit cegah spam)
+Route::post('/menfess', [MenfessController::class, 'store'])
+    ->middleware(['auth', 'throttle:5,1'])
+    ->name('menfess.store');
+
+// Hapus Menfess (khusus admin)
+Route::delete('/menfess/{message}', [MenfessController::class, 'destroy'])
+    ->middleware(['auth', 'admin'])
+    ->name('menfess.destroy');
 
 require __DIR__ . '/auth.php';

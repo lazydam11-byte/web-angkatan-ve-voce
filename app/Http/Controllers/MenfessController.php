@@ -1,0 +1,48 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Models\Message;
+use Illuminate\Http\Request;
+
+class MenfessController extends Controller
+{
+    public function index()
+    {
+        $menfessList = Message::where('type', 'menfess')
+            ->latest()
+            ->paginate(12);
+
+        return view('menfess.index', compact('menfessList'));
+    }
+
+    public function store(Request $request)
+    {
+        $validated = $request->validate([
+            'sender_alias' => 'nullable|string|max:50',
+            'recipient'    => 'nullable|string|max:50',
+            'content'      => 'required|string|max:500',
+        ]);
+
+        Message::create([
+            'user_id'      => $request->user()->id,
+            'type'         => 'menfess',
+            'sender_alias' => $validated['sender_alias'] ?: 'Anonim',
+            'recipient'    => $validated['recipient'] ?? null,
+            'content'      => $validated['content'],
+        ]);
+
+        return redirect()->route('menfess.index')->with('success', 'Menfess berhasil dikirim!');
+    }
+
+    public function destroy(Message $message)
+    {
+        if (! auth()->user()->isAdmin()) {
+            abort(403, 'Hanya admin yang boleh menghapus menfess.');
+        }
+
+        $message->delete();
+
+        return redirect()->route('menfess.index')->with('success', 'Menfess berhasil dihapus.');
+    }
+}

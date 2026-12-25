@@ -10,11 +10,19 @@ class AdminSeeder extends Seeder
 {
     public function run(): void
     {
+        $email = env('ADMIN_EMAIL');
+        $password = env('ADMIN_PASSWORD');
+
+        if (! $email || ! $password) {
+            $this->command->warn('ADMIN_EMAIL atau ADMIN_PASSWORD belum diatur di .env');
+            return;
+        }
+
         $admin = User::firstOrCreate(
-            ['email' => 'admin@angkatan.com'],
+            ['email' => $email],
             [
-                'name' => 'Admin Angkatan',
-                'password' => Hash::make('GantiPasswordKuat123!'),
+                'name' => env('ADMIN_NAME', 'Admin Angkatan'),
+                'password' => Hash::make($password),
             ]
         );
 

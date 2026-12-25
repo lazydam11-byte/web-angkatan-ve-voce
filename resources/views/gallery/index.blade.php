@@ -42,6 +42,20 @@
             </div>
         </div>
 
+        {{-- Filter Kategori --}}
+        <div class="flex flex-wrap justify-center gap-2 mb-8">
+            <a href="{{ route('home') }}"
+                class="px-3 py-1.5 rounded-full text-sm {{ !$activeCategory ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 border hover:bg-gray-100' }}">
+                Semua
+            </a>
+            @foreach ($categories as $category)
+            <a href="{{ route('home', ['kategori' => $category->slug]) }}"
+                class="px-3 py-1.5 rounded-full text-sm {{ $activeCategory === $category->slug ? 'bg-indigo-600 text-white' : 'bg-white text-gray-700 border hover:bg-gray-100' }}">
+                {{ $category->name }}
+            </a>
+            @endforeach
+        </div>
+
         <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
             @forelse ($mediaItems as $item)
             <div class="bg-white rounded-lg shadow overflow-hidden flex flex-col">
@@ -51,7 +65,14 @@
                 <iframe class="w-full h-56" src="{{ $item->youtubeEmbedUrl() }}" allowfullscreen loading="lazy"></iframe>
                 @endif
                 <div class="p-4 flex-1">
-                    <span class="text-xs uppercase font-semibold text-indigo-600">{{ $item->type }}</span>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs uppercase font-semibold text-indigo-600">{{ $item->type }}</span>
+                        @if ($item->category)
+                        <span class="inline-block px-2 py-0.5 text-xs bg-indigo-50 text-indigo-700 rounded">
+                            {{ $item->category->name }}
+                        </span>
+                        @endif
+                    </div>
                     <h2 class="font-bold text-lg mt-1">{{ $item->title }}</h2>
                     @if ($item->caption)
                     <p class="text-sm text-gray-600 mt-1">{{ $item->caption }}</p>

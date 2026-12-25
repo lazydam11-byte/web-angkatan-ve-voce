@@ -22,7 +22,14 @@
                 <iframe class="w-full h-48" src="{{ $item->youtubeEmbedUrl() }}" allowfullscreen></iframe>
                 @endif
                 <div class="p-4 flex-1 flex flex-col">
-                    <span class="text-xs uppercase font-semibold text-indigo-600">{{ $item->type }}</span>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="text-xs uppercase font-semibold text-indigo-600">{{ $item->type }}</span>
+                        @if ($item->category)
+                        <span class="inline-block px-2 py-0.5 text-xs bg-indigo-50 text-indigo-700 rounded">
+                            {{ $item->category->name }}
+                        </span>
+                        @endif
+                    </div>
                     <h3 class="font-bold text-lg mt-1">{{ $item->title }}</h3>
                     <p class="text-sm text-gray-600 mt-1 flex-1">{{ $item->caption }}</p>
                     <div class="mt-4 flex gap-3 text-sm">

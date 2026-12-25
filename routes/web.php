@@ -1,7 +1,7 @@
 <?php
 
-use App\Http\Controllers\Admin\ModerationController;
 use App\Http\Controllers\Admin\MediaController;
+use App\Http\Controllers\Admin\ModerationController;
 use App\Http\Controllers\FeedbackController;
 use App\Http\Controllers\GalleryController;
 use App\Http\Controllers\MenfessController;
@@ -65,16 +65,12 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::delete('/saran/{message}', [FeedbackController::class, 'destroy'])->name('feedback.destroy');
 
     // Hapus Menfess (Khusus Admin)
-    Route::delete('/menfess/{message}', [MenfessController::class, 'destroy'])
-        ->middleware(['auth', 'admin'])
-        ->name('menfess.destroy');
+    Route::delete('/menfess/{message}', [MenfessController::class, 'destroy'])->name('menfess.destroy');
 
     // Moderasi Menfess
     Route::get('/moderasi', [ModerationController::class, 'index'])->name('moderation.index');
     Route::patch('/moderasi/{message}/restore', [ModerationController::class, 'restore'])->name('moderation.restore');
     Route::delete('/moderasi/{message}', [ModerationController::class, 'destroy'])->name('moderation.destroy');
 });
-
-
 
 require __DIR__ . '/auth.php';

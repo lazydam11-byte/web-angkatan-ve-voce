@@ -19,11 +19,6 @@
                 <textarea name="caption" rows="3" class="mt-1 w-full border-gray-300 rounded">{{ old('caption', $media->caption) }}</textarea>
             </div>
 
-            <div>
-                <label class="block text-sm font-medium">Tanggal Acara</label>
-                <input type="date" name="event_date" value="{{ old('event_date', optional($media->event_date)->format('Y-m-d')) }}" class="mt-1 w-full border-gray-300 rounded">
-            </div>
-
             @if ($media->type === 'photo')
             <div>
                 <label class="block text-sm font-medium">Ganti Foto (kosongkan jika tidak diubah)</label>

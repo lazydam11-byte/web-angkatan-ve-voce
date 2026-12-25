@@ -84,8 +84,7 @@
                     @endif
 
                     @if (Auth::user()->isAdmin())
-                    <form action="{{ route('menfess.destroy', $msg) }}" method="POST" onsubmit="return confirm('Hapus menfess ini?')">
-                        @csrf
+<form action="{{ route('admin.menfess.destroy', $msg) }}" method="POST" onsubmit="return confirm('Hapus menfess ini?')">                        @csrf
                         @method('DELETE')
                         <button type="submit" class="text-red-600 hover:underline">Hapus (Admin)</button>
                     </form>

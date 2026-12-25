@@ -23,14 +23,22 @@
             </div>
 
             <div>
-                <label class="block text-sm font-medium">Caption / Cerita Singkat</label>
-                <textarea name="caption" rows="3" class="mt-1 w-full border-gray-300 rounded">{{ old('caption') }}</textarea>
-                @error('caption') <p class="text-red-600 text-sm">{{ $message }}</p> @enderror
+                <label for="category_id" class="block text-sm font-medium">Kategori</label>
+                <select name="category_id" id="category_id" class="mt-1 w-full border-gray-300 rounded">
+                    <option value="">-- Tanpa Kategori --</option>
+                    @foreach ($categories as $category)
+                    <option value="{{ $category->id }}" @selected(old('category_id')==$category->id)>
+                        {{ $category->name }}
+                    </option>
+                    @endforeach
+                </select>
+                @error('category_id') <p class="text-red-600 text-sm">{{ $message }}</p> @enderror
             </div>
 
             <div>
-                <label class="block text-sm font-medium">Tanggal Acara</label>
-                <input type="date" name="event_date" value="{{ old('event_date') }}" class="mt-1 w-full border-gray-300 rounded">
+                <label class="block text-sm font-medium">Caption / Cerita Singkat</label>
+                <textarea name="caption" rows="3" class="mt-1 w-full border-gray-300 rounded">{{ old('caption') }}</textarea>
+                @error('caption') <p class="text-red-600 text-sm">{{ $message }}</p> @enderror
             </div>
 
             <div id="photo-field">

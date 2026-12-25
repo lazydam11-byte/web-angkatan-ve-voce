@@ -8,17 +8,22 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 class Media extends Model
 {
     protected $fillable = [
+        'category_id',
         'title',
         'caption',
         'type',
         'source',
-        'event_date',
         'uploaded_by',
     ];
 
     protected $casts = [
         'event_date' => 'date',
     ];
+
+    public function category(): BelongsTo
+    {
+        return $this->belongsTo(Category::class);
+    }
 
     public function uploader(): BelongsTo
     {

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
+use App\Models\Category;
 use App\Models\Media;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
@@ -11,25 +12,25 @@ class MediaController extends Controller
 {
     public function index()
     {
-        $mediaItems = Media::latest()->paginate(12);
+        $mediaItems = Media::with('category')->latest()->paginate(12);
         return view('admin.media.index', compact('mediaItems'));
     }
 
     public function create()
     {
-        return view('admin.media.create');
+        $categories = Category::orderBy('name')->get();
+        return view('admin.media.create', compact('categories'));
     }
 
     public function store(Request $request)
     {
-
         $validated = $request->validate([
-            'title'      => 'required|string|max:150',
-            'caption'    => 'nullable|string|max:1000',
-            'type'       => 'required|in:photo,video',
-            'event_date' => 'nullable|date',
-            'photo'      => 'required_if:type,photo|nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
-            'video_url'  => 'required_if:type,video|nullable|url',
+            'category_id' => ['nullable', 'exists:categories,id'],
+            'title'       => 'required|string|max:150',
+            'caption'     => 'nullable|string|max:1000',
+            'type'        => 'required|in:photo,video',
+            'photo'       => 'required_if:type,photo|nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
+            'video_url'   => 'required_if:type,video|nullable|url',
         ]);
 
         $source = $validated['type'] === 'photo'
@@ -37,11 +38,11 @@ class MediaController extends Controller
             : $validated['video_url'];
 
         Media::create([
+            'category_id' => $validated['category_id'] ?? null,
             'title'       => $validated['title'],
             'caption'     => $validated['caption'] ?? null,
             'type'        => $validated['type'],
             'source'      => $source,
-            'event_date'  => $validated['event_date'] ?? null,
             'uploaded_by' => $request->user()->id,
         ]);
 
@@ -50,17 +51,18 @@ class MediaController extends Controller
 
     public function edit(Media $medium)
     {
-        return view('admin.media.edit', ['media' => $medium]);
+        $categories = Category::orderBy('name')->get();
+        return view('admin.media.edit', compact('medium', 'categories'));
     }
 
     public function update(Request $request, Media $medium)
     {
         $validated = $request->validate([
-            'title'      => 'required|string|max:150',
-            'caption'    => 'nullable|string|max:1000',
-            'event_date' => 'nullable|date',
-            'photo'      => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
-            'video_url'  => $medium->type === 'video' ? 'required|url' : 'nullable',
+            'category_id' => ['nullable', 'exists:categories,id'],
+            'title'       => 'required|string|max:150',
+            'caption'     => 'nullable|string|max:1000',
+            'photo'       => 'nullable|image|mimes:jpg,jpeg,png,webp|max:4096',
+            'video_url'   => $medium->type === 'video' ? 'required|url' : 'nullable',
         ]);
 
         $source = $medium->source;
@@ -73,10 +75,10 @@ class MediaController extends Controller
         }
 
         $medium->update([
-            'title'      => $validated['title'],
-            'caption'    => $validated['caption'] ?? null,
-            'event_date' => $validated['event_date'] ?? null,
-            'source'     => $source,
+            'category_id' => $validated['category_id'] ?? null,
+            'title'       => $validated['title'],
+            'caption'     => $validated['caption'] ?? null,
+            'source'      => $source,
         ]);
 
         return redirect()->route('admin.media.index')->with('success', 'Media berhasil diperbarui.');
